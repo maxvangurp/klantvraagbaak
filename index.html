@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klantvraagbaak Aizy</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120a20);--ink:light-dark(#160d27,#f3eefc);--zacht:light-dark(#5b5070,#b9accf);--vlak:light-dark(#f1eafc,#21153a);--lijn:light-dark(#ddd2f0,#39295a);--paars:light-dark(#6935cc,#a988f0);--kop:#160d27;--roze:#ff47d8;--rood:light-dark(#b3261e,#ff9d95);--oranje:light-dark(#a34f00,#ffb870);--groen:light-dark(#17693a,#7fdca3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--roze);outline-offset:2px}
+a{color:var(--paars)}
+#app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100%}
+nav{background:var(--kop);color:#f3eefc;padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav h1{font-size:24px;line-height:1.1;font-weight:800;margin:0 8px 16px}
+nav h1 a{color:inherit;text-decoration:none}
+nav input{width:100%;height:44px;border-radius:10px;border:1px solid #57447f;background:#241740;padding:0 14px;color:#fff}
+nav input::placeholder{color:#b9accf}
+nav button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;border-radius:10px;padding:8px 10px;text-align:left;color:#f3eefc}
+nav button:hover{background:#241740}
+nav button[aria-current=true]{background:#6935cc;font-weight:600}
+nav small{margin-left:auto;color:#cfc3e6;font-size:13px;white-space:nowrap}
+#lijst{margin-top:12px}
+.st{width:11px;height:11px;border-radius:50%;flex:none;background:#7fdca3}.st.Rood{background:#ff6b60}.st.Oranje{background:#ffb04d}
+main{padding:28px clamp(16px,4vw,52px) 60px;max-width:1160px;width:100%}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;font-weight:800;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}.meta{color:var(--zacht);font-size:15px}
+.Rood b.s{color:var(--rood)}.Oranje b.s{color:var(--oranje)}.Groen b.s{color:var(--groen)}
+.tekst{white-space:pre-line;max-width:70ch}
+#vraag{background:var(--vlak);border-radius:18px;padding:20px;margin:22px 0 30px}
+#vraag form{display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;min-height:52px;max-height:180px;border:1px solid var(--lijn);border-radius:12px;background:var(--bg);padding:13px 14px;resize:vertical}
+.go{background:#6935cc;color:#fff;border:0;border-radius:12px;padding:0 22px;height:52px;font-weight:600}
+.go:disabled{opacity:.55;cursor:default}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sug button,.licht{background:var(--bg);border:1px solid var(--lijn);border-radius:22px;padding:0 15px;font-size:14px}
+.sug button:hover,.licht:hover{border-color:var(--paars)}
+.v{font-weight:600;margin:18px 0 6px}.a{background:var(--bg);border-radius:12px;padding:14px 16px;overflow-wrap:anywhere}
+.a ul{margin:4px 0 10px;padding-left:20px}.a p:last-child,.a ul:last-child{margin-bottom:0}
+.a+.licht{margin-top:8px}
+.vakken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.vol{grid-column:1/-1}.stop{background:var(--kop);color:#f3eefc;border-radius:14px;padding:18px 20px}.stop .tekst{margin:0}
+.dag{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;border-top:1px solid var(--lijn);padding:16px 0}
+.dag>b{font-size:18px}.dag.nu>b{color:var(--paars)}.dag.was{opacity:.6}
+.dag button{display:block;width:100%;background:none;border:0;text-align:left;padding:6px 0;min-height:44px}
+.dag button strong{color:var(--paars)}
+[hidden]{display:none!important}
+#login{min-height:100%;display:grid;place-items:center;padding:24px;background:var(--kop);color:#f3eefc}
+#login form{width:100%;max-width:360px}#login h1{font-size:34px;line-height:1.05;font-weight:800;margin:0 0 20px}
+#login label{display:block;margin-bottom:6px;font-weight:600}
+#login input{width:100%;height:52px;border-radius:12px;border:1px solid #57447f;background:#241740;color:#fff;padding:0 14px}
+#login .go{width:100%;margin-top:12px}#lfout{color:#ff9d95;margin:12px 0 0;min-height:1.5em}
+#terug{display:none;margin-bottom:14px}
+@media(max-width:860px){#app{display:block}nav{position:static;height:auto}body.klant nav{display:none}body.klant #terug{display:inline-block}.vakken{grid-template-columns:minmax(0,1fr)}body:not(.klant) nav #lijst{max-height:300px;overflow-y:auto}}
+@media(max-width:560px){#vraag form{display:block}textarea{width:100%;display:block}.go{width:100%;margin-top:10px}.dag{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style></head><body>
+<div id="login" hidden><form id="lf"><h1>Klantvraagbaak</h1><label for="ww">Wachtwoord</label><input id="ww" type="password" autocomplete="current-password" autocapitalize="none" required><button class="go" id="lknop">Openen</button><p id="lfout" role="alert"></p></form></div>
+<div id="app" hidden>
+<nav aria-label="Klanten"><h1><a href="#">Klantvraagbaak</a></h1><input id="zoek" type="search" placeholder="Zoek een klant of collega" aria-label="Zoek een klant of collega"><div id="lijst"></div></nav>
+<main><button id="terug" class="licht" type="button">Alle klanten</button>
+<div id="kop"><h2>Klanten laden</h2></div>
+<section id="vraag" aria-label="Vraag stellen"><h3 id="vtitel">Stel een vraag</h3><div id="gesprek" aria-live="polite"></div>
+<form id="f"><textarea id="q" rows="1" aria-label="Je vraag" placeholder="Wat wil je weten?"></textarea><button class="go" id="stuur">Vraag</button></form>
+<div class="sug" id="sug"></div></section>
+<div id="inhoud"></div></main></div>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const PUNT='https://dswcmplccvxbyrhcicrp.supabase.co/functions/v1/klantvraagbaak';let SHEET='',S='',W='';
+const bewaar={lees:n=>{try{return localStorage.getItem('kv_'+n)||''}catch{return''}},zet:(n,v)=>{try{v?localStorage.setItem('kv_'+n,v):localStorage.removeItem('kv_'+n)}catch{}}};
+const M={jan:0,feb:1,mrt:2,apr:3,mei:4,jun:5,jul:6,aug:7,sep:8,okt:9,nov:10,dec:11};
+let K=[],nu='',bezig=null,G={};
+const vind=id=>K.find(k=>k.id===id);
+const alleen=t=>{const v=vind(nu);return v?v.naam:'alle klanten'};
+function opmaak(doel,t){ // eenvoudige opmaak, altijd als tekst
+  doel.replaceChildren();let ul=null;
+  const vet=(e,s)=>s.split(/\*\*(.+?)\*\*/g).forEach((d,i)=>e.append(i%2?el('strong','',d):d));
+  for(const r of t.split('\n')){const l=r.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+    if(l){if(!ul){ul=el('ul');doel.append(ul)}const li=el('li');vet(li,l[1]);ul.append(li)}
+    else if(r.trim()){ul=null;const p=el('p');vet(p,r.replace(/^#+\s*/,''));doel.append(p)}else ul=null}
+}
+function lijst(){const z=$('zoek').value.trim().toLowerCase();$('lijst').replaceChildren(...K.filter(k=>!z||(k.naam+' '+k.vervanger+' '+k.contact+' '+k.diensten).toLowerCase().includes(z)).map(k=>{
+  const b=el('button');b.type='button';b.setAttribute('aria-current',k.id===nu);b.append(el('span','st '+k.status),el('span','',k.naam.split(' / ')[0]),el('small','',k.vervanger.replace('Voorstel: ','').split(' (')[0]));
+  b.title='Status '+k.status;b.onclick=()=>{location.hash=k.id};return b}));
+  if(!$('lijst').children.length&&K.length)$('lijst').append(el('p','','Geen klant gevonden.'))}
+function acties(){const uit={};for(const k of K)for(const r of k.acties.split('\n')){
+  const m=r.match(/^\S+ (\d{1,2})(?: en \S+ (\d{1,2}))? (jan|feb|mrt|dec)( \d\d:\d\d)?[^:]*:\s+(.+)/);
+  if(!m)continue;for(const dag of [m[1],m[2]])if(dag){const d=new Date(M[m[3]]===11?2026:2027,M[m[3]],+dag);(uit[+d]??=[]).push([k,(m[4]?m[4].trim()+' ':'')+m[5]])}}
+  return Object.entries(uit).sort((a,b)=>a[0]-b[0])}
+function thuis(){const kop=$('kop');kop.className='';const n=s=>K.filter(k=>k.status===s).length;
+  kop.replaceChildren(el('h2','','Wat moet er tijdens het verlof gebeuren?'),el('p','meta',`${K.length} klanten van Max: ${n('Rood')} rood, ${n('Oranje')} oranje, ${n('Groen')} groen. Stand van ${datum(K[0]?.peildatum)}.`));
+  const v=new Date();v.setHours(0,0,0,0);
+  $('inhoud').replaceChildren(...acties().map(([d,l])=>{const r=el('div','dag'+(+d===+v?' nu':+d<+v?' was':''));r.append(el('b','',new Date(+d).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})));
+    const w=el('div');for(const [k,t] of l){const b=el('button');b.type='button';b.append(el('strong','',k.naam),' '+t,el('span','meta',' ('+k.vervanger+')'));b.onclick=()=>{location.hash=k.id};w.append(b)}r.append(w);return r}))}
+const datum=s=>s?new Date(s+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):'';
+function klant(k){const kop=$('kop');kop.className=k.status;const p=el('p');p.append(el('b','s','Status '+k.status.toLowerCase()),`. ${k.diensten}. Vervanger: ${k.vervanger}.`);
+  kop.replaceChildren(el('h2','',k.naam),p,el('p','meta',`Contact bij de klant: ${k.contact||'onbekend'}. Stand van ${datum(k.peildatum)}.`));
+  const w=el('div','vakken');const vak=(t,x,c)=>{if(!x)return;const s=el('section',c||'');s.append(el('h3','',t),el('div','tekst',x));w.append(s)};
+  vak('Hier afblijven',k.nietdoen,'stop vol');vak('Wat er nu loopt',k.loopt);vak('Acties',k.acties);vak('Over de klant',k.over);vak('Budget',k.budget);vak('Rapportage en overleg',k.rapportage);vak('Bijzonderheden',k.bijzonder);
+  const s=el('section');s.append(el('h3','',"Pagina's en rapporten"));for(const u of k.links||[])if(u.startsWith('https://')){const a=el('a','',u.replace(/^https:\/\/(maxvangurp\.github\.io\/)?/,'').replace(/\/$/,''));a.href=u;a.target='_blank';a.rel='noopener';const q=el('p');q.append(a);s.append(q)}
+  const a=el('a','','overdracht-sheet');a.href=SHEET;a.target='_blank';a.rel='noopener';const q=el('p','meta');q.append('De wachtwoorden staan in de ',a,'.');s.append(q);w.append(s);$('inhoud').replaceChildren(w)}
+function gesprek(){const g=G[nu]||[];$('gesprek').replaceChildren();g.forEach((b,i)=>{if(b.role==='user')$('gesprek').append(el('p','v',b.content));else{const d=el('div','a');opmaak(d,b.content);$('gesprek').append(d);const c=el('button','licht','Kopieer antwoord');c.type='button';c.onclick=()=>navigator.clipboard.writeText(b.content).then(()=>c.textContent='Gekopieerd',()=>c.textContent='Kopiëren lukt hier niet');$('gesprek').append(c)}})
+  if(g.length)$('gesprek').append(el('p','v',''))}
+function toon(){if(!K.length)return;const id=location.hash.slice(1),k=vind(id);nu=k?id:'';document.body.classList.toggle('klant',!!k);
+  $('vtitel').textContent=k?'Vraag over '+k.naam:'Vraag over alle klanten';
+  $('sug').replaceChildren(...(k?['Wat is de status?','Welke acties staan er open?','Wat is er de laatste week veranderd?','Schrijf een kort antwoord aan de klant dat we ernaar kijken']:['Welke klanten hebben nu aandacht nodig?','Wat moet Bart volgende week doen?','Bij welke klanten mag ik niets aanzetten?']).map(t=>{const b=el('button','',t);b.type='button';b.onclick=()=>vraag(t);return b}));
+  k?klant(k):thuis();gesprek();lijst()}
+const roep=(o,signal)=>fetch(PUNT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sleutel:S,wachtwoord:W,...o}),signal});
+const MELD={tegoed:'Vragen stellen kan nu even niet, omdat het Claude-tegoed op is. Het overzicht op deze pagina werkt wel. Geef het door aan Max.',daglimiet:'Er zijn vandaag te veel vragen gesteld. Morgen kan het weer.',druk:'Claude is even te druk. Probeer het over een minuut opnieuw.',geweigerd:'Claude kan deze vraag niet beantwoorden. Stel hem anders.'};
+async function claude(klant,gesprek,signal,onText){const r=await roep({actie:'vraag',klant,gesprek},signal);if(!r.ok)throw{code:(await r.json().catch(()=>({}))).fout};
+  const l=r.body.getReader(),dec=new TextDecoder();let rest='',uit='',slot=null;
+  for(;;){const {done,value}=await l.read();if(done)break;rest+=dec.decode(value,{stream:true});const d=rest.split('\n');rest=d.pop();
+    for(const x of d)if(x){const o=JSON.parse(x);if(o.t){uit+=o.t;onText(uit)}else slot=o}}
+  if(!slot?.klaar||!uit.trim())throw{code:slot?.fout,text:uit};return uit+(slot.afgekapt?'\n\nHet antwoord is afgekapt. Stel een kleinere vraag voor de rest.':'')}
+async function vraag(t){t=t.trim();if(!t||bezig||!K.length)return;const id=nu,k=vind(id),g=G[id]??=[];
+  const eerder=g.slice(-8).filter(b=>!b.fout).map(({role,content})=>({role,content}));$('q').value='';g.push({role:'user',content:t});gesprek();
+  const d=el('div','a','Even zoeken in het dossier…');$('gesprek').append(d);bezig=new AbortController();$('stuur').textContent='Stop';
+  let uit='',fout=false;
+  try{uit=await claude(id,[...eerder,{role:'user',content:t}],bezig.signal,x=>{uit=x;if(nu===id)opmaak(d,x)})}
+  catch(e){fout=true;uit+=(uit?'\n\n':'')+(bezig.signal.aborted?'Gestopt.':MELD[e?.code]||'Het antwoord kwam niet door. Probeer het opnieuw.')}
+  bezig=null;$('stuur').textContent='Vraag';g.push({role:'assistant',content:uit,fout});if(nu===id)gesprek()}
+$('f').onsubmit=e=>{e.preventDefault();bezig?bezig.abort():vraag($('q').value)};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!bezig)vraag($('q').value)}};
+$('zoek').oninput=lijst;$('terug').onclick=()=>{location.hash=''};addEventListener('hashchange',()=>{toon();scrollTo(0,0)});
+const LF={wachtwoord:'Dat wachtwoord klopt niet.',link:'Deze link klopt niet. Open de pagina via de link in Slack.',geblokkeerd:'Te vaak geprobeerd. Probeer het over een uur opnieuw.'};
+function inlog(t){$('app').hidden=true;$('login').hidden=false;$('lfout').textContent=t||'';$('ww').focus()}
+async function open(stil){if(!S)return inlog(LF.link);$('lknop').disabled=true;$('lfout').textContent=stil?'':'Even laden…';let f='';
+  try{const r=await roep({actie:'data'}),o=await r.json();if(r.ok){bewaar.zet('w',W);SHEET=o.sheet;K=o.klanten;$('login').hidden=true;$('app').hidden=false;toon()}else f=o.fout||'storing'}catch{f='storing'}
+  $('lknop').disabled=false;if(f){if(f==='wachtwoord'){bewaar.zet('w','');W=''}inlog(LF[f]||'De klanten laden niet. Probeer het opnieuw.')}}
+$('lf').onsubmit=e=>{e.preventDefault();W=$('ww').value;open()};
+const code=location.hash.match(/^#t=([\w-]+)$/);if(code){bewaar.zet('s',code[1]);history.replaceState(null,'',location.pathname)}
+S=code?code[1]:bewaar.lees('s');W=bewaar.lees('w');W&&S?open(true):inlog(S?'':LF.link);
+}
+</script></body></html>
